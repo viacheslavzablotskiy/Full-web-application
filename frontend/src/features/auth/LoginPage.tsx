@@ -39,7 +39,7 @@ const LoginPage = () => {
             console.log(result);
             
             if (result) {
-                dispatch(LogInUser({login: result.login}))
+                dispatch(LogInUser({login: result.login, id: result.id}))
                 navigate('/posts')
             }
         } catch(err) {

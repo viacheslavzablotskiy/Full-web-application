@@ -8,13 +8,14 @@ export class PostEntity {
     id: number
 
     @ManyToOne(() => User, {onDelete: 'CASCADE'})
+    @JoinColumn({name: 'userId'})
     user: User
 
     @Column()
     title: string
 
     @Column()
-    discription: string
+    description: string
 
     @Column()
     image: string
@@ -41,6 +42,6 @@ export class PostLike {
     @ManyToOne(() => User, {onDelete: 'CASCADE'})
     user: User
 
-    @Column()
+    @Column({ type: 'timestamp', default: () => 'CURRENT_TIMESTAMP' })
     createdAt: Date
 }

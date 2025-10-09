@@ -3,11 +3,13 @@ import { createSlice, type PayloadAction } from "@reduxjs/toolkit"
 
 interface CurrentAuthUser {
     login: string | null
+    id: number | null
 }
 
 
 const initialState: CurrentAuthUser = {
-    login: null
+    login: null,
+    id: null,
 }
 
 
@@ -17,9 +19,11 @@ const AuthSlice = createSlice({
     reducers: {
         LogInUser(state, action: PayloadAction<CurrentAuthUser>) {
             state.login = action.payload.login;
+            state.id = action.payload.id
         },
         LogOutUser(state) {
             state.login = null;
+            state.id = null;
         }
     }
 })

@@ -13,6 +13,11 @@ export class UserService {
         private usersRepository: Repository<User>
     ) {}
 
+    async getAllUsers(): Promise<User[] | null> {
+        return this.usersRepository.find()
+    }
+
+
     async getByLogin(login: string): Promise<User | null> {
         return this.usersRepository.findOneBy({login: login})
     } 

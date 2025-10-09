@@ -1,0 +1,54 @@
+1.upload photos in memmoryStorage
+and based on the hash validate if we have this cashe in DB, if we have then we take back url
+
+
+@UseInterceptors(FileInterceptor('image', {
+  storage: memoryStorage(),
+}))
+async uploadImage(@UploadedFile() file: Express.Multer.File) {
+  const hash = createHash('sha256').update(file.buffer).digest('hex');
+  const existing = await this.filesService.findByHash(hash);
+  if (existing) return existing.path;
+
+  const filename = `${hash}.jpg`;
+  const path = join(process.cwd(), 'uploads', filename);
+  await fs.promises.writeFile(path, file.buffer);
+  await this.filesService.save(hash, path);
+  return path;
+}
+
+the main idea 
+
+const filename = `${hash}.jpg`;
+  const path = join(process.cwd(), 'uploads', filename);
+  await fs.promises.writeFile(path, file.buffer);
+  await this.filesService.save(hash, path);
+  return path;
+
+need to get this code
+
+
+diskStorage
+
+Файл сразу пишется на диск сервера.
+
+Подходит для:
+
+больших файлов (видео, архивы, большие изображения),
+
+сценариев, где нужно хранить файл локально,
+
+случаев, когда RAM ограничена.
+
+Минус: файл создаётся до того, как ты можешь проверить дубликаты. Чтобы оптимизировать, обычно делают так:
+
+Сначала пишут во временную папку.
+
+Считают hash.
+
+Если файл уже есть → удаляют временный.
+
+Если нет → перемещают в постоянное хранилище.
+
+
+2.redux-store load after logging and clear redux-persist. Make imitation of private social network

@@ -3,13 +3,13 @@ import { AuthService } from "./auth.service";
 import { AuthController } from "./auth.controller";
 import { UserModule } from "src/users/users.module";
 import { AuthGuard } from "./quards/auth.guards";
-import { ZodValidationPipe } from "./auth.pipe";
+
 
 @Module({
     imports: [UserModule],
-    controllers: [AuthController, AuthGuard, ZodValidationPipe],
-    providers: [AuthService],
-    exports: [AuthGuard, ZodValidationPipe]
+    controllers: [AuthController],
+    providers: [AuthService, AuthGuard],
+    exports: [AuthGuard]
 })
 export class AuthModule {
 

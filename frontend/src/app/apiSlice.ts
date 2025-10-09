@@ -1,17 +1,18 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import type { NewCreationUser } from "../features/users/UserSlice";
+import type { NewCreationUser, User } from "../features/users/UserSlice";
 
 export const ApiSlice = createApi({
     reducerPath: 'api',
-    baseQuery: fetchBaseQuery({baseUrl: 'http://localhost:3000/'}),
-    tagTypes: ['User', 'Post'],
+    baseQuery: fetchBaseQuery({baseUrl: 'http://localhost:3000/', 
+        credentials: 'include'
+    },),
+    tagTypes: ['User', 'Post', 'Comment'],
     endpoints: builder => ({
-        loginUser: builder.mutation<{login: string}, NewCreationUser>({
+        loginUser: builder.mutation<{login: string, id: number}, NewCreationUser>({
             query: (credentials) => ({
                 url: 'auth/login',
                 method: 'POST',
                 body: credentials,
-                credentials: 'include'
             })
         }),
         createUser: builder.mutation<void, NewCreationUser>({
@@ -28,9 +29,12 @@ export const ApiSlice = createApi({
                 method: 'POST',
                 credentials: 'include',
             })
+        }),
+        getAllUsers: builder.query<User[], void>({
+            query: () => 'users', providesTags: ['User']
         })
     })
 })
 
 
-export const {useLoginUserMutation, useCreateUserMutation, useLogoutUserMutation} = ApiSlice;
+export const {useLoginUserMutation, useCreateUserMutation, useLogoutUserMutation, useGetAllUsersQuery} = ApiSlice;

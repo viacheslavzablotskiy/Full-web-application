@@ -39,6 +39,7 @@ const Navbar = () => {
                             <button onClick={buttonHandler}>Logout</button>
                             <Link to={'/profile'}>Profile</Link>
                             <Link to={'/settings'}>Settings</Link>
+                            <Link to={'/createPost'}>New Post</Link>
                         </div>
                         }   
                         </>

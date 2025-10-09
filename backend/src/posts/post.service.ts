@@ -1,8 +1,8 @@
-import { Inject, Injectable, NotFoundException } from "@nestjs/common";
+import { Injectable, NotFoundException } from "@nestjs/common";
 import { PostEntity, PostLike } from "./posts.entities";
 import { InjectRepository } from "@nestjs/typeorm";
 import { Repository } from "typeorm";
-
+import type { GetAllPosts } from "./posts.scema";
 
 
 @Injectable() 
@@ -17,8 +17,10 @@ export class PostService {
     ) {}
 
 
-    async getAllPosts(userId: number): Promise<(PostEntity & {isLiked: boolean})[] | null> {
-        const allPosts = await this.repositoryPost.find()
+    async getAllPosts(userId: number): Promise<GetAllPosts[] | null> {
+        const allPosts = await this.repositoryPost.find({
+            relations: ['user']
+        })
 
         const currentLikeOfCurrentUser = await this.repositoryPostLike.find({
             where : {
@@ -28,9 +30,22 @@ export class PostService {
         })
         const likePost = new Set(currentLikeOfCurrentUser.map(current_post => current_post.post.id))
 
+        // return allPosts.map(post => {
+        //     return {...post, isLiked: likePost.has(post.id)}
+        // })
+
         return allPosts.map(post => {
-            return {...post, isLiked: likePost.has(post.id)}
-        })
+            return {id: post.id,
+                    title: post.title,
+                    discription: post.description,
+                    image: post.image,
+                    likeCount: post.likeCount,
+                    commentsCount: post.commnetsCount,
+                    createdAt: post.createdAt.toISOString(),
+                    isLiked: likePost.has(post.id),
+                    userId: post.user.id
+                }
+        });
     }
 
     async getPostById(id: number): Promise<PostEntity | null> {
@@ -64,8 +79,8 @@ export class PostService {
         return  this.repositoryPostLike.save(newPostLike)
     }
 
-    async deletePostLike(userId: number): Promise<void> {
-        const currentPost = await this.getPostByUserId(userId)
+    async deletePostLike(userId: number, postId: number): Promise<void> {
+        const currentPost = await this.getPostById(postId)
         if (!currentPost) {
             throw new NotFoundException('there is no any post with that userId')
         }
@@ -80,13 +95,18 @@ export class PostService {
         } )
     } 
 
-    async createNewPost(title: string, description: string, image: string): Promise<PostEntity> {
+    async createNewPost(title: string, description: string, image: string, userId: number): Promise<PostEntity> {
+        console.log(userId);
+        
         const newPost = this.repositoryPost.create({
             title: title,
-            discription: description,
+            description: description,
             image: image,
+            user: {id: userId}
         })
 
+        console.log(newPost);
+        
 
         return this.repositoryPost.save(newPost)
     }
@@ -99,7 +119,7 @@ export class PostService {
 
         currentPost.title = title
         currentPost.image = image
-        currentPost.discription = description
+        currentPost.description = description
 
         return this.repositoryPost.save(currentPost)
     }
@@ -110,4 +130,9 @@ export class PostService {
         })
     }
 
+    async deleteAllLikes(postId: number): Promise<string> {
+        await this.repositoryPostLike.delete({post: {id: postId}})
+        return 'All likes were deleted'
+    }
+ 
 }
