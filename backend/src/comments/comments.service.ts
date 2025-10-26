@@ -2,9 +2,9 @@ import { Injectable, NotFoundException } from "@nestjs/common";
 import { InjectRepository } from "@nestjs/typeorm";
 import { Comments } from "./comments.entites";
 import { Repository } from "typeorm";
-import { number } from "zod";
 import { PostService } from "src/posts/post.service";
 import { PostEntity } from "src/posts/posts.entities";
+import { getAllCom } from "./schema";
 
 
 
@@ -20,6 +20,23 @@ export class CommentService{
 
         private postService: PostService
     ) {}
+
+
+    async getAllComments(): Promise<getAllCom[] | null>{
+        const response = await this.repository.find({
+            relations: ['user', 'post']
+        })
+
+        return response.map((comment) => {
+            return {
+                id: comment.id,
+                userId: comment.user.id,
+                postId: comment.post.id,
+                message: comment.message,
+                createdAt: comment.createdAt,
+            }
+        })
+    }
     
     async getAllCommetnsUnderPost(postId: number): Promise<Comments[] | null> {
         return this.repository.find({
@@ -48,11 +65,14 @@ export class CommentService{
     async newAddComment(postId: number, userId: number, message: string): Promise<Comments> {
         const currentPost = await this.postService.getPostById(postId)
 
+        console.log('hello');
+        
+
         if (!currentPost) {
             throw new NotFoundException('there is not any post with this post(comment)')
         }
 
-        currentPost.commnetsCount = currentPost.commnetsCount + 1
+        currentPost.commentsCount = currentPost.commentsCount + 1
 
         await this.repositoryPost.save(currentPost)
 
@@ -66,20 +86,36 @@ export class CommentService{
     }
 
 
-    async removeSomeComment(userId: number) {
-        const currentPost = await this.postService.getPostByUserId(userId)
+    async removeSomeComment(commentId: number, postId: number) {
+        const response = await this.getCommentById(commentId)
+        
+        const currentPost = await this.repositoryPost.findOneBy({
+            id: postId
+        })
 
         if (!currentPost) {
             throw new NotFoundException('there is not any post with that id(remove comment)')
         }
 
-        currentPost.commnetsCount = currentPost.commnetsCount - 1;
+        currentPost.commentsCount = currentPost.commentsCount - 1;
 
         await this.repositoryPost.save(currentPost)
 
         this.repository.delete({
-            user: {id: userId}
+            id: response?.id
         })
     }
+
+    async removeManyComments(commentIds: number[]) {
+        for (let commentId of commentIds) {
+            const currentComment = await this.getCommentById(commentId)
+
+            this.repository.delete({
+                id: currentComment?.id
+            })
+        } 
+    }
+
+
         
 }

@@ -1,4 +1,4 @@
-import {Injectable} from '@nestjs/common'
+import {Injectable, NotFoundException} from '@nestjs/common'
 import { User } from './entities';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
@@ -12,6 +12,23 @@ export class UserService {
         @InjectRepository(User)
         private usersRepository: Repository<User>
     ) {}
+
+    async getAllUsers(): Promise<User[] | null> {
+        return this.usersRepository.find()
+    }
+
+    async getUserById(userId: number): Promise<User | null> {
+
+
+        const response = this.usersRepository.findOneBy({
+            id: userId
+        })
+
+        if (!response) return null
+
+        return response
+     } 
+
 
     async getByLogin(login: string): Promise<User | null> {
         return this.usersRepository.findOneBy({login: login})
@@ -37,5 +54,42 @@ export class UserService {
         })
 
         return this.usersRepository.save(user)
+    }
+
+    async editCurrentUser(login: string, email: string, image: string, id: number): Promise<User> {
+        const currentUser = await this.getByLogin(login)
+        if (!currentUser) {
+            throw new NotFoundException('There is not any user with this login')
+        }
+        currentUser.login = login
+        currentUser.image = image,
+        currentUser.email = email
+
+        return this.usersRepository.save(currentUser)
+    }
+
+    async changeUserPhone(userId: number, phone: string): Promise<void> {
+        const currentUser = await this.getUserById(userId)
+
+        if (!currentUser) return
+
+        currentUser.phone = phone
+
+        this.usersRepository.save(currentUser)
+
+        return 
+    }
+
+
+    async changeSomeDataOrWholeUser(userId: number, data: Partial<Omit<User, 'id'>>): Promise<void> {
+        const currentUser = await this.getUserById(userId)
+
+        if (!currentUser) {
+            console.log('there is not any users with this Id');
+            return    
+        }
+
+        this.usersRepository.update({id: userId}, data)
+        
     }
 }

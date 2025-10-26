@@ -1,0 +1,5 @@
+1. delete image also with post, if we have this image we take this, if we dont have we add
+
+2.redux-store load after logging and clear redux-persist. Make imitation of private social network
+
+3.for update fields use useForm(every change its useRef and return data with only dirty data)

@@ -1,12 +1,11 @@
-import { Controller, Post, Body, Res, UseInterceptors, ClassSerializerInterceptor, UsePipes, UseGuards} from "@nestjs/common";
+import { Controller, Post, Body, Res, UsePipes, UseGuards} from "@nestjs/common";
 import { AuthService } from "./auth.service";
 import type { Response } from "express";
 import { type CreateNewUser, type ValidationExistsUser, UserReturnVaueAfterValidation, createSchemaUser } from "./schema";
-import { ZodValidationPipe } from "./auth.pipe";
+import { ZodValidationPipe } from "src/validationMethod/zod-validation.pipe";
 import { AuthGuard } from "./quards/auth.guards";
 
 
-@UseInterceptors(ClassSerializerInterceptor)
 @Controller('auth')
 export class AuthController {
     constructor (

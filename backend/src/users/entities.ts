@@ -16,6 +16,9 @@ export class User {
     @Column()
     password: string
 
+    @Column({default: 'forNotAuthPeople'})
+    image: string
+
     @Column({nullable: true})
     phone: string
 
