@@ -61,4 +61,14 @@ export class LikeGateWayCommetns {
             commentId: payload.commentId
         })
     }
+
+    @SubscribeMessage('removeCommentMany')
+    async handleRemovingManyComents(
+        @MessageBody() payload: {commenstIds: number[]}
+    ) {
+        console.log(payload);
+        
+        this.server.emit('removeCommentMany', payload)
+    }
+
 }

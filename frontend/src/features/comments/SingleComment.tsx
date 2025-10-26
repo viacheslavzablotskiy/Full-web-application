@@ -1,37 +1,44 @@
-import { useState } from "react"
-import type { Comment } from "./CommentSlice"
+import { extraUpdateComment, type Comment } from "./CommentSlice"
 import { Link } from "react-router-dom"
+import type { User } from "../users/UserSlice"
+import { NavbarOftheComment } from "../headersOfSite/Navbar"
+import { useRef, useState } from "react"
+import { useAppDispatch } from "../../app/hooks"
 
 interface CommentItemProps {
   comment: Comment
   currentAuthUser: number | null
-  userLogin?: string
-  onDelete: (id: number) => void
+  userLogin?: User
 }
 
-const CommentItem = (props: CommentItemProps) => {
-  const [menuOpen, setMenuOpen] = useState(false)
+const CommentItem = (props: CommentItemProps) => {  
+  const dispatch = useAppDispatch()
+  const containComment = useRef<HTMLInputElement>(null)
+  const [edit, setEdit] = useState(false)
+
+  const handleEditComment = () => {
+    if (!containComment.current?.value) return
+    dispatch(extraUpdateComment({id: props.comment.id, message: containComment.current?.value}))
+    setEdit(false)
+  }
 
   return (
     <div className="singleCommentUnderPost">
-      <p>make by <span>{props.userLogin ?? "unknown user"}</span></p>
-      <p className="message">{props.comment.message}</p>
-      {props.comment.userId === props.currentAuthUser && (
-        <>
-          <button
-            className={`SettingsComment-${menuOpen ? "active" : ""}`}
-            onClick={() => setMenuOpen(!menuOpen)}
-          >
-            ☰
-          </button>
-          {menuOpen && (
-            <div className="MenuComment open">
-              <Link to={`/updateComment/${props.comment.id}`}>Edit</Link>
-              <button onClick={() => props.onDelete(props.comment.id)}>Delete</button>
-            </div>
-          )}
-        </>
-      )}
+      <div className="first">
+        <Link to={''}>
+        <img src={`http://localhost:3000${props.userLogin?.image}`} alt={props.userLogin?.login} width={'20px'} height={'20px'}/>
+      </Link>
+      <p className="loginComment">{props.userLogin?.login}</p>
+      </div>
+      <div className={`comSelf ${edit ? 'edit' : ''}`}>
+            {
+            edit ? (<input ref={containComment} type="text" required className="editInputComment" placeholder="write your new comment"/>) : (<p>{props.comment.message}</p>)
+            }
+        {edit ? (<div className="editAction">
+          <button onClick={handleEditComment}>Save</button>
+          <button onClick={() => setEdit(false)}>Back</button>
+        </div>) : (<NavbarOftheComment comment={props.comment} setEdit={setEdit}/>)}
+      </div>
     </div>
   )
 }

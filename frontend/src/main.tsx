@@ -4,11 +4,14 @@ import App from './App.tsx'
 import { store, persister } from './app/store.ts'
 import { Provider } from 'react-redux'
 import { PersistGate } from 'redux-persist/integration/react'
+import { BrowserRouter } from 'react-router-dom'
 
 createRoot(document.getElementById('root')!).render(
     <Provider store={store}>
       <PersistGate loading={null} persistor={persister}>
-       <App />
+        <BrowserRouter>
+            <App />
+        </BrowserRouter>
       </PersistGate>
     </Provider>
 )

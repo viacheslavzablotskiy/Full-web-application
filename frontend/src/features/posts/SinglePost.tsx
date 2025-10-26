@@ -1,14 +1,16 @@
 import type React from "react"
 import { useNavigate, useParams } from "react-router-dom"
 import {useAppDispatch, useAppSelector } from "../../app/hooks"
-import { extraRemoveCommentsMany, getAllCommentsSelector, removeCommentsById, extraRemoveCommetnById} from "../comments/CommentSlice"
-import {extraRemovePost, postsSelector, extraRemoveLikePost, extraAddLikePost } from "./PostSlice"
+import {getAllCommentsSelector, extraRemoveCommetnById} from "../comments/CommentSlice"
+import {postsSelector, extraRemoveLikePost, extraAddLikePost } from "./PostSlice"
 import { getAllUserSelector} from "../users/UserSlice"
-import { useState } from "react"
 import { Link } from "react-router-dom"
 import CommentItem from "../comments/SingleComment"
-import { useDeleteAllLikesUnderPostMutation } from "./PostEndpoints"
-
+import { ProfileSvg } from "../headersOfSite/Navbar"
+import { NavbarofThePost } from "../headersOfSite/Navbar"
+import { BookMark } from "./PostList"
+import { useRef } from "react"
+import { extraCreateNewComment } from "../comments/CommentSlice"
 
 
 const SinglePost = () => {
@@ -19,17 +21,10 @@ const SinglePost = () => {
     const currentPost = useAppSelector(state => postsSelector.selectById(state, Number(postId)))
     const currentUser = useAppSelector(state => currentPost ? getAllUserSelector.selectById(state, currentPost.userId) : undefined)
     const allUsers = useAppSelector(state => getAllUserSelector.selectAll(state))
-    const [menuOpen, setMenuOpen] = useState(false)
-    const [deleteLike] = useDeleteAllLikesUnderPostMutation()
     const navigate = useNavigate()
-    console.log(postId);
-    
-    console.log(allComments);
+    const containComment = useRef<HTMLInputElement>(null)
     
     const allCommentsUnderPost = allComments.filter(comment => comment.postId === Number(postId))
-
-    console.log(postId);
-    
 
     let singlePostInfo: React.ReactNode = null;
     let allCommentsInfo: React.ReactNode = null;
@@ -52,18 +47,48 @@ const SinglePost = () => {
                 }
     }
 
+    const handleCreateComment = () => {
+        if (!containComment.current?.value) return
+
+        dispatch(extraCreateNewComment({
+                    message: containComment.current.value,
+                    userId: currentAuthUser!,
+                    postId: currentPost.id
+                }))
+
+    }
+
     if (currentPost) {
         singlePostInfo = (
-            <div className="locateSinglePost">
-                <article className="OnePost">
-                <h1 className="titleSinglePost">{currentPost.title}</h1>
-                <p>make by <span>{currentUser?.login ?? 'unknown user'}</span></p>
-                <img src={`http://localhost:3000/${currentPost.image}`} alt={currentPost.title}/>
-                <p className="descriptionSinglePost">{currentPost.description}</p>
-                <button onClick={handleButtonLike}>❤️</button>{''}<p>{currentPost.likeCount}</p>
-                <Link to={`createComment/${currentPost}`}></Link>
-            </article>
-            </div>
+            <>
+                <img src={`http://localhost:3000/${currentPost.image}`} alt={currentPost.title} className="imageOfSinglePost"/>
+                <div className="LinkComments">
+                                <div className="actionUderPost">
+                                <button onClick={handleButtonLike}>
+                                {currentPost.isLiked ? <img src="https://www.svgrepo.com/show/184841/heart-like.svg" alt="post is liked" className="isLikedPost"/>
+                                 : <img src="https://www.svgrepo.com/show/412419/like.svg" alt="post is not liked" className="isNotLikedPost"/>}
+                                </button>
+                                <p>{currentPost.likeCount}</p>
+                                </div>
+                                <div className="actionUderPost">
+                                    <Link to={`/singePost/${currentPost.id}`}>
+                                        <img src="https://www.svgrepo.com/show/522067/comment-1.svg" alt="just icont for comment" width={'20px'} height={'20px'}/>
+                                    </Link>
+                                    <p className="numberComment">{currentPost.commentsCount}</p>
+                                </div>
+                                <BookMark/>
+                                <div className="actionUderPost">
+                                    <button className="buttonRepost">
+                                        <img src="https://www.svgrepo.com/show/348786/repost.svg" alt="repost of this post" className="ReportButon"/>
+                                    </button>
+                                </div>
+                            </div>
+                            <div className="Desciption">
+                                <p>
+                                    {currentPost.description}
+                                </p>
+                    </div>
+            </>
         )
     } else {
         singlePostInfo = (
@@ -71,66 +96,43 @@ const SinglePost = () => {
         )
     }
 
-    const handleDeletePost = async () => {
-        const allCommentsRelatedPost = allComments.filter(comments => comments.postId === currentPost.id)
-        const arrayWithIds = allCommentsRelatedPost.map(comment => comment.id)
-
-        try {
-            const response = await deleteLike(currentPost.id).unwrap()
-            console.log(response);
-            
-            dispatch(extraRemoveCommentsMany({commentsIds: arrayWithIds}))
-            dispatch(extraRemovePost({id: currentPost.id}))
-        } catch (error) {
-            console.log(error);
-            
-        }
-    }
-
-    const handleDeleteComment = (id: number) => {
-        dispatch(extraRemoveCommetnById({
-            commentId: id,
-            postId: currentPost.id
-        }))
-    }
-
-    const handleCreateNewComment = () => {
-        navigate(`/createComment/${currentPost.id}`)
-    }
-
-    console.log(allCommentsUnderPost);
-    
-
     allCommentsInfo = allCommentsUnderPost.length > 0 ? 
         allCommentsUnderPost.map(comment => (
             <CommentItem 
             key={comment.id}
             comment={comment}
             currentAuthUser={currentAuthUser}
-            userLogin={allUsers.find(user => user.id === comment.userId)?.login}
-            onDelete={(id) => handleDeleteComment(id)}/>
-        )) : <p> There are not any Comments yet </p>
-
+            userLogin={allUsers.find(user => user.id === comment.userId)}/>
+        )) : <div className="commentEnd">
+            <p> There are not any Comments yet </p>
+            </div>
 
     return <section className="onPagePost">
-        {singlePostInfo}
-        {currentPost && currentPost.userId === currentAuthUser &&
-        <>
-        <button className={`SettingPost-${menuOpen ? ('active') : ('')}`} 
-        onClick={() => setMenuOpen(!menuOpen)}
-        >☰</button>
-        {menuOpen && (
-            <div className={`MenuPost${menuOpen ? ('open') : ('')}`}>
-                {currentPost && <Link to={`/editPost/${currentPost.id}`}>Edit</Link>}
-                <button onClick={handleDeletePost}>Delete</button>
+        <div className="navbarOfPost">
+                        <ProfileSvg name={currentUser ? currentUser.login : ''} image={currentUser ? currentUser.image : ''}
+                         userId={currentUser ? currentUser.id : 0}/>
+                        <NavbarofThePost post = {currentPost} currentUserAuth = {currentAuthUser!}/>
+        </div>
+        <div className="mainInfo">
+            {singlePostInfo}
+        </div>
+        <div className="comments">
+        <div className="creationNewComment">
+            <div className="first-line">
+            <img src={`http://localhost:3000${currentUser?.image}`} alt="image of current auth user" width={'20px'} height={'20px'}/>
+            <input ref={containComment} type="text" placeholder="Write some comment" required/>
             </div>
-        )}
-        </>
-        }
-        <div className="navComments">
-        {allCommentsInfo} {''} <button onClick={handleCreateNewComment}>Create Comment</button>
+            <button onClick={handleCreateComment} className="buttonCreateComment">Create Comment</button>
+        </div>
+        <p className="headerComments">Comments:</p>
+        {currentPost && (<div className="navComments">
+        {allCommentsInfo}
+        </div>)}
         </div>
     </section>
 }
 
 export default SinglePost
+
+
+///<Link to={`createComment/${currentPost}`}></Link>

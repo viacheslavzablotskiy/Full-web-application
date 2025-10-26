@@ -24,7 +24,7 @@ export class PostEntity {
     likeCount: number
 
     @Column({default: 0})
-    commnetsCount: number
+    commentsCount: number
 
     @Column({ type: 'timestamp', default: () => 'CURRENT_TIMESTAMP' })
     createdAt: Date

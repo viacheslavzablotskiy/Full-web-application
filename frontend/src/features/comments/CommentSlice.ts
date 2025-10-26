@@ -21,7 +21,7 @@ export const CommentAdapter = createEntityAdapter({
 
 export const extraCreateNewComment = createAction<CreateNewComment>('comments/extraCreateNewComment')
 export const extraUpdateComment = createAction<UpdateComment>('comments/extraUpdateComment')
-export const extraRemoveCommetnById = createAction<{commentId: number, postId: number}>('comments/extraRemoveCommetnById')
+export const extraRemoveCommetnById = createAction<{commentId: number}>('comments/extraRemoveCommetnById')
 export const extraRemoveCommentsMany = createAction<{commentsIds: number[]}>('comments/extraRemoveCommentsMany')
 
 
@@ -40,11 +40,11 @@ export const CommentSlice = createSlice({
                 }
             })
         },
-        removeCommentsById: (state, action: PayloadAction<{commentId: number, postId: number}>) => {
+        removeCommentsById: (state, action: PayloadAction<{commentId: number}>) => {
                 CommentAdapter.removeOne(state, action.payload.commentId)
         },
-        removeCommentsAfDethPost: (state, action: PayloadAction<{commentsId: number[]}>) => {
-            CommentAdapter.removeMany(state, action.payload.commentsId)
+        removeCommentsAfDethPost: (state, action: PayloadAction<{commentsIds: number[]}>) => {
+            CommentAdapter.removeMany(state, action.payload.commentsIds)
         }
     },
     extraReducers: builder => {

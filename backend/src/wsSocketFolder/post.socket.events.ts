@@ -65,13 +65,11 @@ export class LikeGateWayPosts{
 
     @SubscribeMessage('removePost')
     async handleDeletePost(
-        @MessageBody() payload: {id: number}
+        @MessageBody() payload: {postId: number}
     ) {
-        await this.postService.deletePost(payload.id)
+        await this.postService.deletePost(payload.postId)
 
-        this.server.emit('removePost', {
-            userId: payload.id
-        })
+        this.server.emit('removePost', payload)
     }
 
     @SubscribeMessage('removeLike')

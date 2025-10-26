@@ -25,7 +25,7 @@ export type NewPostType = z.infer<typeof createNewPostSchema>
 export interface GetAllPosts {
     id: number,
     title: string,
-    discription: string,
+    description: string,
     image: string,
     userId: number,
     likeCount: number,

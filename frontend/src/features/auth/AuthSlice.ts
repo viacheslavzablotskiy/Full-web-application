@@ -31,3 +31,5 @@ const AuthSlice = createSlice({
 export default AuthSlice.reducer
 
 export const { LogInUser, LogOutUser } = AuthSlice.actions 
+
+export type RootActionAuth = ReturnType<typeof AuthSlice.actions[keyof typeof AuthSlice.actions]>

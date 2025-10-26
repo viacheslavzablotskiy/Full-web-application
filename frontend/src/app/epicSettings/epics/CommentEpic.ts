@@ -1,10 +1,9 @@
 import { ofType, type Epic} from "redux-observable";
 import type { RootAction, RootStateRedusers } from "../../reducers";
 import { addNewComment, extraCreateNewComment, extraRemoveCommentsMany, extraRemoveCommetnById, extraUpdateComment, removeCommentsAfDethPost, removeCommentsById, updateComment } from "../../../features/comments/CommentSlice";
-import { fromEvent, ignoreElements, map, merge, mergeMap, tap } from "rxjs";
+import { fromEvent, ignoreElements, map, merge, mergeMap, tap} from "rxjs";
 import { socket } from "../socketConnection";
 import { addComment, removeComment } from "../../../features/posts/PostSlice";
-
 
 export type epicType = Epic<RootAction, RootAction, RootStateRedusers> 
 
@@ -20,12 +19,7 @@ export const addnewCommentEpic: epicType = (action$) => {
         mergeMap((comment) => [
             addComment(comment),
             addNewComment(comment)
-        ])
-        // map((comment) => {
-        //     addComment(comment)
-        //     return addNewComment(comment)
-        // }
-        // )
+        ]),
     )
 
     return merge(outcoming$, incoming$)
@@ -40,7 +34,7 @@ export const updateCommentEpic: epicType = (action$) => {
     )
 
     const incoming$ = fromEvent(socket, 'updateComment').pipe(
-        map((comment) => updateComment(comment))
+        map((comment) => updateComment(comment)),
     )
 
     return merge(outcoming$, incoming$)
@@ -57,7 +51,7 @@ export const removeCommentByIdEpic: epicType = (action$) => {
         mergeMap((comment) => [
             removeCommentsById(comment),
             removeComment(comment)
-        ])
+        ]),
     )
 
     return merge(outcoming$, incoming$)
@@ -72,7 +66,8 @@ export const removeCommentManyEpic: epicType = (action$) => {
     )
 
     const incoming$ = fromEvent(socket, 'removeCommentMany').pipe(
-        map((comment) => removeCommentsAfDethPost(comment))
+        tap((comment) => console.log(comment)),
+        map((comment) => removeCommentsAfDethPost(comment)),
     )
 
 

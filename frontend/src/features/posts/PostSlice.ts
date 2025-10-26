@@ -19,7 +19,7 @@ export type UpdatePostType = Pick<Post, 'id' | 'title' | 'description' | 'image'
 
 export const extraCreateNewPost = createAction<{title: string, description: string, image: string, userId: number}>("posts/ExtraCreateNewPost")
 export const extraUpdatePost = createAction<UpdatePostType>('posts/ExtraUpdatePost')
-export const extraRemovePost = createAction<{id: number}>('posts/extraRemovePost')
+export const extraRemovePost = createAction<{postId: number}>('posts/extraRemovePost')
 export const extraAddLikePost = createAction<{postId: number, userId: number}>('posts/extraAddLikePost')
 export const extraRemoveLikePost = createAction<{postId: number, userId: number}>('posts/extraRemoveLikePost')
 export const extraAddNewCommetnsPost = createAction<{id: number}>('posts/extraAddNewCommetnsPost')
@@ -85,8 +85,8 @@ export const PostSlice = createSlice({
                 }
             })
         },
-        removePost(state, action: PayloadAction<{id: number}>) {
-            PostAdapater.removeOne(state, action.payload.id)
+        removePost(state, action: PayloadAction<{postId: number}>) {
+            PostAdapater.removeOne(state, action.payload.postId)
         }
     },
     extraReducers: builder => {

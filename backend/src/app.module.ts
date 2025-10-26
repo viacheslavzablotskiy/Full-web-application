@@ -10,15 +10,22 @@ import { ServeStaticModule } from '@nestjs/serve-static';
 import { join } from 'path';
 import { LikeGateWayCommetns } from './wsSocketFolder/comments.socket.events';
 import { LikeGateWayPosts } from './wsSocketFolder/post.socket.events';
+import { UserGateWay } from './wsSocketFolder/user.soket.event';
 
 @Module({
   imports: [ConfigModule.forRoot({
       isGlobal: true
   }),
-    ServeStaticModule.forRoot({
+    ServeStaticModule.forRoot(
+    {
       rootPath: join(process.cwd(), 'uploads'),
       serveRoot: '/uploads'
-    }),
+    },
+    {
+      rootPath: join(process.cwd(), 'profileImage'),
+      serveRoot: '/profileImage'
+    }
+  ),
     TypeOrmModule.forRoot({
       type:'mysql',
       host: process.env.DB_HOST,
@@ -41,6 +48,6 @@ import { LikeGateWayPosts } from './wsSocketFolder/post.socket.events';
      UserModule, AuthModule, PostModule, CommentModule
   ],
   controllers: [],
-  providers: [LikeGateWayCommetns, LikeGateWayPosts],
+  providers: [LikeGateWayCommetns, LikeGateWayPosts, UserGateWay],
 })
 export class AppModule {}

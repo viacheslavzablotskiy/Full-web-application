@@ -37,10 +37,10 @@ export class PostService {
         return allPosts.map(post => {
             return {id: post.id,
                     title: post.title,
-                    discription: post.description,
+                    description: post.description,
                     image: post.image,
                     likeCount: post.likeCount,
-                    commentsCount: post.commnetsCount,
+                    commentsCount: post.commentsCount,
                     createdAt: post.createdAt.toISOString(),
                     isLiked: likePost.has(post.id),
                     userId: post.user.id
@@ -124,9 +124,9 @@ export class PostService {
         return this.repositoryPost.save(currentPost)
     }
 
-    async deletePost(userId: number): Promise<void> {
+    async deletePost(postId: number): Promise<void> {
         this.repositoryPost.delete({
-            user: {id: userId}
+            id: postId
         })
     }
 

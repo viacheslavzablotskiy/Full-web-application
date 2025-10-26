@@ -72,7 +72,7 @@ export class CommentService{
             throw new NotFoundException('there is not any post with this post(comment)')
         }
 
-        currentPost.commnetsCount = currentPost.commnetsCount + 1
+        currentPost.commentsCount = currentPost.commentsCount + 1
 
         await this.repositoryPost.save(currentPost)
 
@@ -88,10 +88,6 @@ export class CommentService{
 
     async removeSomeComment(commentId: number, postId: number) {
         const response = await this.getCommentById(commentId)
-
-        console.log(postId);
-        console.log(commentId);
-        
         
         const currentPost = await this.repositoryPost.findOneBy({
             id: postId
@@ -101,13 +97,7 @@ export class CommentService{
             throw new NotFoundException('there is not any post with that id(remove comment)')
         }
 
-        console.log(currentPost.commnetsCount);
-        
-
-        currentPost.commnetsCount = currentPost.commnetsCount - 1;
-
-        console.log(currentPost.commnetsCount);
-        
+        currentPost.commentsCount = currentPost.commentsCount - 1;
 
         await this.repositoryPost.save(currentPost)
 
@@ -115,5 +105,17 @@ export class CommentService{
             id: response?.id
         })
     }
+
+    async removeManyComments(commentIds: number[]) {
+        for (let commentId of commentIds) {
+            const currentComment = await this.getCommentById(commentId)
+
+            this.repository.delete({
+                id: currentComment?.id
+            })
+        } 
+    }
+
+
         
 }

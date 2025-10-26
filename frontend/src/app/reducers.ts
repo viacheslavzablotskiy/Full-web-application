@@ -7,6 +7,8 @@ import CommentReduser from '../features/comments/CommentSlice'
 
 import type { RootActionComments } from "../features/comments/CommentSlice"; 
 import type { RootActionPost } from "../features/posts/PostSlice";
+import type { RootActionAuth } from "../features/auth/AuthSlice";
+import type { RootActionUser } from "../features/users/UserSlice";
 
 
 export const rootReduser = combineReducers({
@@ -21,4 +23,4 @@ export const rootReduser = combineReducers({
 
 export type RootStateRedusers = ReturnType<typeof rootReduser>
 
-export type RootAction = RootActionComments | RootActionPost
+export type RootAction = RootActionComments | RootActionPost | RootActionAuth | RootActionUser
