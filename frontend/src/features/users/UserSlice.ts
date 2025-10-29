@@ -64,6 +64,10 @@ export const UserSlice = createSlice({
         /// FOR PLAIN INTERFACE THIS IS MOST BETTER CHOISE, ONE MORE TIME IF WE DONT HAVE SOME NESTING
         updateSomeFieldsOrData(state, action: PayloadAction<{userId: number, data: Partial<Omit<User, 'id'>>}>) {
             const {userId, data} = action.payload
+            console.log(userId);
+            console.log(data);
+            
+            
             UserAdapter.updateOne(state, {
                 id: userId,
                 changes: data
@@ -82,7 +86,7 @@ export const UserSlice = createSlice({
 
 export default UserSlice.reducer
 
-export const {addNewUser, removeUser, setAllUsers, updateCurrentUser, changePhone, updateSomeFieldsOrData} = UserSlice.actions
+export const {addNewUser, removeUser, setAllUsers, updateCurrentUser, changePhone, updateSomeFieldsOrData, clearUsers} = UserSlice.actions
 
 export const getAllUserSelector = UserAdapter.getSelectors(
     (state: RootState) => state.users

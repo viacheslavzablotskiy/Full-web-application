@@ -16,7 +16,7 @@ export class User {
     @Column()
     password: string
 
-    @Column({default: 'forNotAuthPeople'})
+    @Column({default: 'forNotAuthPeople.webp'})
     image: string
 
     @Column({nullable: true})

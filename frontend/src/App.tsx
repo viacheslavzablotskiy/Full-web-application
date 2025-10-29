@@ -19,6 +19,8 @@ import AddNewComment from './features/comments/AddNewComment'
 import UpdateComment from './features/comments/UpdateComments'
 import { getAllCommentsSelector } from './features/comments/CommentSlice'
 import MainProfilePage from './features/users/MainProfilePage'
+import AppearenceProfilePage from './features/users/ProfilePageUser'
+import SettingsPage from './features/settings/SettingsPage'
 
 export const ProtectedRoute =  ({children} : {children: React.ReactNode}) => {
   const currentAuthUser = useAppSelector(state => state.auth.id)
@@ -41,16 +43,25 @@ export const LayoutFunction = ({children} : {children: React.ReactNode}) => {
     '/auth/signup': 'layout-register',
     '/posts': 'layout-posts',
     '/myProfile': 'layout-profile',
+    '/settings' : 'layout-settings',
+    '/createPost' : 'layout-create-post'
   }
 
 
   const isSinglePost = useMatch('/singePost/:postId')
+  const isSingleProfile = useMatch('/profile/:profileId')
 
   let layoutClassName = listOfPaths[location.pathname]
 
   if (isSinglePost) {
     layoutClassName = 'layout-single-post'
   }
+
+  if (isSingleProfile) {
+    layoutClassName = 'layout-single-profile'
+  }
+  
+  console.log(layoutClassName);
   
   return  (
     <div className={layoutClassName} style={{'--sidebar-width': collapse ? '200px' : '300px'} as React.CSSProperties}>
@@ -85,6 +96,8 @@ function App() {
 
   useEffect(() => {
       if (users && usersLoaded) {
+        console.log('hello');
+        
         dispatch(setAllUsers(users))
       }
   }, [users, usersLoaded, dispatch])
@@ -108,8 +121,10 @@ function App() {
             <Route path='/createPost' element={<AddNewPostAction/>}></Route>
             <Route path= '/editPost/:postId' element = {<UpdatePostPage/>}></Route>
             <Route path='/singePost/:postId' element = {<SinglePost/>}></Route>
+            <Route path='/profile/:profileId' element = {<AppearenceProfilePage/>}></Route>
             <Route path='/createComment/:postId' element={<AddNewComment/>}></Route>
             <Route path='/updateComment/:commentId' element={<UpdateComment/>}></Route>
+            <Route path='/settings' element={<SettingsPage/>}></Route>
             <Route path='/myProfile' element={<MainProfilePage/>}></Route>
           </Routes>
     </LayoutFunction>

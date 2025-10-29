@@ -676,7 +676,10 @@ button.LinksTheNavigation {
   gap: 40px;
   min-height: 100vh;
   padding: 16px 50px;
+
 }
+
+
  
 .MainContent .MainFormPage {
   grid-area: MainContainer;
@@ -891,6 +894,8 @@ button.LinksTheNavigation {
   background: inherit;
 }
 
+
+/* page Single Post */
 
 .layout-single-post {
   display: grid;
@@ -1185,3 +1190,303 @@ button.LinksTheNavigation {
   font-weight: 400;
   font-size: 25px;
 }
+
+.comments {
+  padding-bottom: 15px;
+}
+
+.singleCommentUnderPost {
+  margin-bottom: 8px;
+}
+
+
+/* page single Profile */
+
+.layout-single-profile {
+  display: grid;
+  grid-template-areas: 'SideBar MainContent';
+  grid-template-columns: var(--sidebar-width)  1fr;
+  min-height: 100vh;
+  transition: all 1s ease;
+  background: url('../images/70878\ \(1\).jpg')center/cover;
+}
+
+.layout-single-profile .sidebar {
+  grid-area: SideBar;
+}
+
+
+.layout-single-profile .MainContent {
+  grid-area: MainContent;
+}
+
+.layout-single-profile .MainContent {
+  display: flex;
+  flex-direction: column;
+  margin-left: 10%;
+  padding: 16px 0;
+}
+
+.layout-single-profile .sidebar.collapsed ~ .MainContent > .mainPageProfile {
+  width: calc(100% -10%);
+}
+
+.layout-single-profile .sidebar ~ .MainContent > .mainPageProfile {
+  width: calc(100% - 10%);
+}
+
+
+.mainPageProfile {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background-color: #f1f1f1;
+  box-shadow: 10px 10px 15px rgba(0, 0, 0, 0.4), -10px 10px 15px rgba(0, 0, 0, 0.4);
+}
+
+.mainPageProfile div:nth-of-type(1) {
+  width: 100%;
+  height: 35%;
+  background: var(--imagePhoto) no-repeat center/cover;
+  position: relative;
+}
+
+.mainPageProfile div:nth-of-type(1) img {
+  border-radius: 50%;
+  border: 2px solid white;
+  position: absolute;
+  bottom: -10%;
+  left: 8%;
+}
+
+.otherInforamtion{
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.nameProfile {
+  margin-top: 20px;
+  margin-left: 45px;
+}
+
+.nameProfile h3 {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-weight: 300;
+  font-size: 55px;
+}
+
+.upC {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 15px;
+  margin-top: 25px;
+  margin-left: 15px;
+}
+
+.upC img {
+  display: block;
+  width: 50px;
+  height: 50px;
+}
+
+.upC h3 {
+  margin: 0;
+}
+
+.optionalInformation {
+  flex:1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-around;
+}
+
+.optionalInformation div {
+  flex: 1;
+  margin-left: 20px;
+  font-size: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-weight: 400;
+}
+
+/* settingsPage */
+
+.layout-settings {
+  display: grid;
+  grid-template-areas: 'SideBar MainContent';
+  grid-template-columns: var(--sidebar-width) 1fr;
+  min-height: 100vh;
+  transition: all 1s ease;
+  background: url('../images/cemetery-fog.jpg') no-repeat center/cover;
+}
+
+.layout-settings .sidebar {
+  grid-area: SideBar;
+}
+
+
+.layout-settings .MainContent {
+  grid-area: MainContent;
+}
+
+.layout-settings .MainContent {
+  display: flex;
+  flex-direction: column;
+  margin-left: 10%;
+  padding: 16px 0;
+}
+
+
+.layout-settings .sidebar.collapsed ~ .MainContent > .settings {
+  width: calc(100% - 10%);
+}
+
+.layout-settings .sidebar ~ .MainContent > .settings {
+  width: calc(100% - 10%);
+} 
+
+.layout-settings .settings {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background-color: #171616;
+  border-radius: 15px;
+  box-shadow: 5px 8px 10px rgba(0, 0, 0, 0.4);
+}
+
+
+/* Post Create Page */
+
+.layout-create-post {
+  display: grid;
+  grid-template-areas: 'SideBar MainContent';
+  grid-template-columns: var(--sidebar-width) 1fr;
+  min-height: 100vh;
+  transition: all 1s ease;
+  background: url('../images/3d-geometric-abstract-twist-background.jpg') no-repeat center/cover;
+}
+
+.layout-create-post .sidebar {
+  grid-area: SideBar;
+}
+
+.layout-create-post .MainContent {
+  grid-area: MainContent;
+}
+
+.layout-create-post .MainContent {
+  display: flex;
+  flex-direction: column;
+  margin-left: 10%;
+  padding: 16px 0;
+}
+
+.layout-create-post .sidebar.collapsed ~ .MainContent > .FormCreatePost {
+  width: calc(100% -10%);
+}
+
+.layout-create-post .sidebar ~ .MainContent > .FormCreatePost {
+  width: calc(100% - 10%);
+}
+
+.layout-create-post .FormCreatePost {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  background-color: #f1f1f1;
+  box-shadow: 5px 8px 10px rgba(0, 0, 0, 0.4);
+}
+
+.FormCreatePost form {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-around;
+}
+
+.TitleSpace {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+
+.imageSpace {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.imageSpace .ImageContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed  black;
+  height: 90%;
+  width: 20%;
+}
+
+.ImageContainer label {
+  width: 100%;
+  height: 100%;
+}
+
+.ImageContainer label .initialStateImage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.ImageContainer label img {
+  width: 100%;
+  height: 100%;
+}
+
+.ImageContainer label .initialStateImage > * {
+  flex: 1
+}
+
+.descriptionSpace {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+}
+
+.buttonPostContainer {
+  flex: 0 0 auto;
+  width: 100%;
+  height: 10%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+

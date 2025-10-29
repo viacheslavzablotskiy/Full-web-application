@@ -43,7 +43,7 @@ export const PostEntity = ({post}: {post: Post}) => {
 
         return <article className="PostEntity">
             <div className="navbarOfPost">
-                <ProfileSvg name={creatorOfPost.login} image={creatorOfPost.image} userId={creatorOfPost.id}/>
+                <ProfileSvg name={creatorOfPost?.login} image={creatorOfPost?.image} userId={creatorOfPost?.id}/>
                 <NavbarofThePost post = {post} currentUserAuth = {getCurrentUserAuth!}/>
             </div>
             <img src={`http://localhost:3000/${post.image}`} alt="There is no anwy image" className="imageOfthePost"/>

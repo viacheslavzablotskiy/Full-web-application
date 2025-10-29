@@ -21,7 +21,6 @@ const SinglePost = () => {
     const currentPost = useAppSelector(state => postsSelector.selectById(state, Number(postId)))
     const currentUser = useAppSelector(state => currentPost ? getAllUserSelector.selectById(state, currentPost.userId) : undefined)
     const allUsers = useAppSelector(state => getAllUserSelector.selectAll(state))
-    const navigate = useNavigate()
     const containComment = useRef<HTMLInputElement>(null)
     
     const allCommentsUnderPost = allComments.filter(comment => comment.postId === Number(postId))

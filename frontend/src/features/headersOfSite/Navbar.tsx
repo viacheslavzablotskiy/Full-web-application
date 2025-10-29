@@ -12,7 +12,6 @@ import { extraRemoveCommentsMany } from "../comments/CommentSlice";
 import { extraRemovePost } from "../posts/PostSlice";
 import MoreVertTwoToneIcon from '@mui/icons-material/MoreVertTwoTone';
 
-
 const Navbar = () => {
     const currentAuthUser = useAppSelector(state => state.auth.login)
     const [logoutUser] = useLogoutUserMutation()
@@ -198,9 +197,13 @@ interface ProfileSvgIntr {
 }
 
 export const ProfileSvg: React.FC<ProfileSvgIntr> = ({name, image, userId}) => {
+    const currentAuthUser = useAppSelector(state => state.auth.id)
+
+    let linkToProfile: string = currentAuthUser === userId ? '/myProfile' : `/profile/${userId}`
+
     return <div className="navbarAction profilevg">
         <img src={`http://localhost:3000${image}`} alt="profile svg" className="ProfileImage"/>
-        <Link to={`profile/${userId}`}>{name}</Link>
+        <Link to={linkToProfile}>{name}</Link>
     </div>
 }
 
